@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FitZone Gym — Allenati senza scuse</title>
+<meta name="description" content="FitZone Gym: sala pesi, corsi di gruppo, personal trainer. Orari dei corsi, abbonamenti e prova gratuita.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0a; --bg-2:#141414; --card:#1a1a1a; --line:#2a2a2a;
+    --text:#f2f2f2; --muted:#9a9a9a; --lime:#d4ff3a; --orange:#ff5a1f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:Barlow,system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{font-family:"Bebas Neue",sans-serif;font-weight:400;letter-spacing:.02em;line-height:.95}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+  .lime{color:var(--lime)}
+  .eyebrow{font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:.8rem;color:var(--lime)}
+
+  .demo{background:var(--lime);color:#000;font-size:.82rem;text-align:center;padding:7px 16px;font-weight:500}
+  .demo a{text-decoration:underline}
+
+  nav{position:sticky;top:0;z-index:10;background:rgba(10,10,10,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .logo{font-family:"Bebas Neue";font-size:2rem;letter-spacing:.04em}
+  .logo span{color:var(--lime)}
+  .links{display:flex;gap:28px;font-weight:600;text-transform:uppercase;font-size:.88rem;letter-spacing:.08em;color:var(--muted)}
+  .links a:hover{color:var(--lime)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 26px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.9rem;border:2px solid var(--lime);transition:transform .15s,background .15s,color .15s;cursor:pointer;font-family:inherit}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-lime{background:var(--lime);color:#000}
+  .btn-out{background:transparent;color:var(--text);border-color:#444}
+  .btn-out:hover{border-color:var(--lime);color:var(--lime)}
+
+  /* hero */
+  .hero{position:relative;padding:100px 0 80px;overflow:hidden}
+  .hero::before{content:"FITZONE";position:absolute;right:-40px;top:20px;font-family:"Bebas Neue";font-size:clamp(8rem,22vw,20rem);color:transparent;-webkit-text-stroke:1px #222;line-height:1;pointer-events:none}
+  .hero::after{content:"";position:absolute;right:8%;top:28%;width:340px;height:340px;background:radial-gradient(circle,rgba(212,255,58,.22),transparent 65%);pointer-events:none}
+  .hero .wrap{position:relative;z-index:1}
+  .hero h1{font-size:clamp(4rem,12vw,9rem);margin:14px 0 20px}
+  .hero p{color:var(--muted);font-size:1.15rem;max-width:520px;margin-bottom:32px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .stats{display:flex;gap:46px;flex-wrap:wrap;margin-top:60px;padding-top:30px;border-top:1px solid var(--line)}
+  .stats b{display:block;font-family:"Bebas Neue";font-size:3rem;color:var(--lime);line-height:1}
+  .stats span{color:var(--muted);font-size:.9rem;text-transform:uppercase;letter-spacing:.08em}
+
+  /* ticker */
+  .ticker{background:var(--lime);color:#000;overflow:hidden;white-space:nowrap;padding:14px 0;transform:rotate(-1.5deg);margin:10px -20px 0}
+  .ticker div{display:inline-block;animation:scroll 22s linear infinite;font-family:"Bebas Neue";font-size:1.8rem;letter-spacing:.05em}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  section{padding:96px 0}
+  .head{margin-bottom:46px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+  .head h2{font-size:clamp(3rem,7vw,5rem);margin-top:8px}
+  .head p{color:var(--muted);max-width:420px}
+
+  /* corsi */
+  .courses{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .course{background:var(--card);border:1px solid var(--line);padding:26px;position:relative;overflow:hidden;transition:border-color .2s,transform .2s}
+  .course:hover{border-color:var(--lime);transform:translateY(-4px)}
+  .course .num{position:absolute;right:14px;top:6px;font-family:"Bebas Neue";font-size:4rem;color:#252525}
+  .course .ic{font-size:2rem;margin-bottom:14px;position:relative}
+  .course h3{font-size:2rem;margin-bottom:6px;position:relative}
+  .course p{color:var(--muted);font-size:.95rem;position:relative}
+  .lvl{display:inline-block;margin-top:14px;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--lime)}
+
+  /* orari */
+  #orari{background:var(--bg-2)}
+  .days{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+  .day{padding:10px 18px;background:transparent;border:1px solid var(--line);color:var(--muted);font:inherit;font-weight:700;text-transform:uppercase;letter-spacing:.08em;cursor:pointer}
+  .day.on{background:var(--lime);border-color:var(--lime);color:#000}
+  .day .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--orange);margin-left:6px;vertical-align:middle}
+  .slots{display:grid;gap:10px}
+  .slot{display:grid;grid-template-columns:130px 1fr auto;gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);padding:18px 22px}
+  .slot time{font-family:"Bebas Neue";font-size:1.7rem;color:var(--lime)}
+  .slot h3{font-size:1.6rem}
+  .slot span{color:var(--muted);font-size:.92rem}
+  .slot .who{text-align:right}
+  .empty{color:var(--muted);padding:30px;text-align:center;border:1px dashed var(--line)}
+
+  /* prezzi */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .plan{background:var(--card);border:1px solid var(--line);padding:34px;display:flex;flex-direction:column}
+  .plan h3{font-size:2.2rem}
+  .plan .price{font-family:"Bebas Neue";font-size:4.2rem;line-height:1;margin:14px 0 4px}
+  .plan .price small{font-family:Barlow;font-size:1rem;color:var(--muted)}
+  .plan ul{list-style:none;margin:20px 0 28px;flex:1}
+  .plan li{padding:9px 0;border-bottom:1px solid var(--line);color:#cfcfcf}
+  .plan li::before{content:"→ ";color:var(--lime);font-weight:700}
+  .plan.hot{background:var(--lime);color:#000;border-color:var(--lime);transform:scale(1.03)}
+  .plan.hot li{color:#111;border-color:rgba(0,0,0,.15)}
+  .plan.hot li::before{color:#000}
+  .plan.hot .price small{color:#333}
+  .plan.hot .btn{background:#000;color:var(--lime);border-color:#000}
+  .badge{align-self:flex-start;background:#000;color:var(--lime);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;margin-bottom:12px}
+
+  /* team */
+  .team{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .coach{background:var(--card);border:1px solid var(--line);overflow:hidden}
+  .coach .pic{height:220px;display:grid;place-items:center;font-family:"Bebas Neue";font-size:6rem;color:rgba(0,0,0,.35)}
+  .coach .info{padding:22px}
+  .coach h3{font-size:1.9rem}
+  .coach p{color:var(--muted);font-size:.95rem}
+
+  /* prova */
+  .trial{background:linear-gradient(120deg,#151a05,#0a0a0a 60%);border:1px solid #3a4a10;padding:60px 40px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .trial h2{font-size:clamp(3rem,6vw,4.6rem)}
+  .trial p{color:var(--muted);margin-top:12px}
+  form{display:grid;gap:12px}
+  input,select{width:100%;padding:14px;background:#0d0d0d;border:1px solid #333;color:var(--text);font:inherit}
+  input:focus,select:focus{outline:none;border-color:var(--lime)}
+  .ok{display:none;background:rgba(212,255,58,.1);border:1px solid var(--lime);padding:14px;color:var(--lime);font-weight:600}
+  .ok.show{display:block}
+
+  footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:.88rem}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  @media (max-width:900px){
+    .links{display:none}
+    .courses{grid-template-columns:1fr 1fr}
+    .plans,.team,.trial{grid-template-columns:1fr}
+    .plan.hot{transform:none}
+    .trial{padding:36px 22px}
+    .slot{grid-template-columns:1fr;gap:4px}
+    .slot .who{text-align:left}
+    section{padding:70px 0}
+  }
+  @media (max-width:520px){ .courses{grid-template-columns:1fr} .stats{gap:28px} }
+</style>
+</head>
+<body>
+
+<div class="demo">Sito dimostrativo realizzato da <a href="../../index.html">Orbita Studio</a>. Attività e dati sono inventati.</div>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">FIT<span>ZONE</span></a>
+    <div class="links">
+      <a href="#corsi">Corsi</a>
+      <a href="#orari">Orari</a>
+      <a href="#abbonamenti">Abbonamenti</a>
+      <a href="#coach">Coach</a>
+    </div>
+    <a href="#prova" class="btn btn-lime">Prova gratis</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Palestra · Corsi · Personal training</span>
+    <h1>Allenati<br><span class="lime">senza scuse.</span></h1>
+    <p>Sala pesi attrezzata, oltre 30 corsi a settimana e coach che ti seguono davvero. Aperti 7 giorni su 7, dalle 6 alle 23.</p>
+    <div class="cta">
+      <a href="#prova" class="btn btn-lime">Prenota la prova gratuita</a>
+      <a href="#orari" class="btn btn-out">Orari dei corsi</a>
+    </div>
+    <div class="stats">
+      <div><b>800 m²</b><span>di spazio</span></div>
+      <div><b>30+</b><span>corsi a settimana</span></div>
+      <div><b>6–23</b><span>tutti i giorni</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="ticker"><div>FORZA ✦ CROSS TRAINING ✦ SPINNING ✦ YOGA ✦ BOXE ✦ FUNZIONALE ✦ PILATES ✦ FORZA ✦ CROSS TRAINING ✦ SPINNING ✦ YOGA ✦ BOXE ✦ FUNZIONALE ✦ PILATES ✦&nbsp;</div></div>
+
+<section id="corsi">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow">Cosa facciamo</span><h2>I nostri corsi</h2></div>
+      <p>Dal principiante all'atleta: c'è un corso per ogni obiettivo. Tutti inclusi nell'abbonamento Full.</p>
+    </div>
+    <div class="courses">
+      <div class="course"><span class="num">01</span><div class="ic">🏋️</div><h3>Sala pesi</h3><p>Macchine di ultima generazione, bilancieri e area free weight.</p><span class="lvl">Tutti i livelli</span></div>
+      <div class="course"><span class="num">02</span><div class="ic">🔥</div><h3>Cross training</h3><p>Allenamenti intensi ad alta energia per forza e resistenza.</p><span class="lvl">Intermedio</span></div>
+      <div class="course"><span class="num">03</span><div class="ic">🚴</div><h3>Spinning</h3><p>45 minuti di musica e cardio per bruciare calorie divertendoti.</p><span class="lvl">Tutti i livelli</span></div>
+      <div class="course"><span class="num">04</span><div class="ic">🥊</div><h3>Boxe</h3><p>Tecnica, sacco e condizionamento. Scarichi lo stress, garantito.</p><span class="lvl">Principiante</span></div>
+      <div class="course"><span class="num">05</span><div class="ic">🧘</div><h3>Yoga</h3><p>Mobilità, respirazione e concentrazione per corpo e mente.</p><span class="lvl">Tutti i livelli</span></div>
+      <div class="course"><span class="num">06</span><div class="ic">⚡</div><h3>Funzionale</h3><p>Movimenti naturali per tonificare tutto il corpo.</p><span class="lvl">Principiante</span></div>
+      <div class="course"><span class="num">07</span><div class="ic">🤸</div><h3>Pilates</h3><p>Postura, core e flessibilità con esercizi a corpo libero.</p><span class="lvl">Tutti i livelli</span></div>
+      <div class="course"><span class="num">08</span><div class="ic">👤</div><h3>Personal</h3><p>Un coach solo per te, con un programma su misura.</p><span class="lvl">Su appuntamento</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="orari">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow">Planning settimanale</span><h2>Orari dei corsi</h2></div>
+      <p>Scegli il giorno. Il pallino arancione indica oggi.</p>
+    </div>
+    <div class="days" id="days"></div>
+    <div class="slots" id="slots"></div>
+  </div>
+</section>
+
+<section id="abbonamenti">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow">Prezzi</span><h2>Abbonamenti</h2></div>
+      <p>Nessun costo nascosto. Quota di iscrizione annuale 30€ (assicurazione inclusa).</p>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <h3>Open</h3>
+        <div class="price">35€<small> / mese</small></div>
+        <ul><li>Sala pesi illimitata</li><li>Tutti i giorni 6–23</li><li>Scheda di allenamento</li><li>Spogliatoi e docce</li></ul>
+        <a href="#prova" class="btn btn-out">Scegli Open</a>
+      </div>
+      <div class="plan hot">
+        <span class="badge">Il più scelto</span>
+        <h3>Full</h3>
+        <div class="price">49€<small> / mese</small></div>
+        <ul><li>Tutto di Open</li><li>Tutti i corsi di gruppo</li><li>Check-up mensile con coach</li><li>App con i tuoi progressi</li></ul>
+        <a href="#prova" class="btn">Scegli Full</a>
+      </div>
+      <div class="plan">
+        <h3>Personal</h3>
+        <div class="price">da 25€<small> / seduta</small></div>
+        <ul><li>Coach dedicato</li><li>Programma su misura</li><li>Consigli sull'alimentazione</li><li>Pacchetti da 5 o 10 sedute</li></ul>
+        <a href="#prova" class="btn btn-out">Chiedi info</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="coach" style="background:var(--bg-2)">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow">Il team</span><h2>I nostri coach</h2></div>
+      <p>Istruttori qualificati che ti seguono passo dopo passo.</p>
+    </div>
+    <div class="team">
+      <div class="coach"><div class="pic" style="background:linear-gradient(135deg,#d4ff3a,#7fae00)">M</div><div class="info"><h3>Marco</h3><p>Head coach · Cross training e forza</p></div></div>
+      <div class="coach"><div class="pic" style="background:linear-gradient(135deg,#ff5a1f,#b3300a)">E</div><div class="info"><h3>Elena</h3><p>Yoga, pilates e mobilità</p></div></div>
+      <div class="coach"><div class="pic" style="background:linear-gradient(135deg,#9aa4ff,#4b55c9)">D</div><div class="info"><h3>Davide</h3><p>Boxe e preparazione atletica</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="prova">
+  <div class="wrap">
+    <div class="trial">
+      <div>
+        <span class="eyebrow">Primo allenamento gratis</span>
+        <h2>Provaci.<br><span class="lime">Non costa niente.</span></h2>
+        <p>Lascia nome e numero: ti richiamiamo per fissare un allenamento di prova con un coach. Nessun impegno.</p>
+      </div>
+      <form id="form">
+        <input id="nome" required placeholder="Nome">
+        <input id="tel" type="tel" required placeholder="Telefono">
+        <select id="corso">
+          <option>Sala pesi</option><option>Cross training</option><option>Spinning</option><option>Boxe</option><option>Yoga</option><option>Non lo so ancora</option>
+        </select>
+        <button class="btn btn-lime" type="submit">Prenota la prova gratuita</button>
+        <div class="ok" id="ok"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 FitZone Gym · Attività di fantasia · Via dello Sport 8</span>
+    <span>Sito di <a href="../../index.html" class="lime">Orbita Studio</a></span>
+  </div>
+</footer>
+
+<script>
+  // Planning: modifica qui corsi e orari
+  const planning = {
+    Lun: [['07:00','Funzionale','Marco'],['12:30','Spinning','Elena'],['18:30','Cross training','Marco'],['19:30','Boxe','Davide']],
+    Mar: [['09:00','Pilates','Elena'],['18:00','Yoga','Elena'],['19:00','Cross training','Marco']],
+    Mer: [['07:00','Funzionale','Marco'],['12:30','Spinning','Elena'],['18:30','Boxe','Davide'],['20:00','Cross training','Marco']],
+    Gio: [['09:00','Pilates','Elena'],['18:00','Yoga','Elena'],['19:30','Boxe','Davide']],
+    Ven: [['07:00','Funzionale','Marco'],['12:30','Spinning','Elena'],['18:30','Cross training','Marco']],
+    Sab: [['10:00','Cross training','Marco'],['11:00','Yoga','Elena']],
+    Dom: []
+  };
+  const giorni = Object.keys(planning);
+  const oggi = giorni[(new Date().getDay() + 6) % 7];
+  const daysEl = document.getElementById('days'), slotsEl = document.getElementById('slots');
+
+  function mostra(g) {
+    daysEl.querySelectorAll('.day').forEach(b => b.classList.toggle('on', b.dataset.g === g));
+    const lista = planning[g];
+    slotsEl.innerHTML = lista.length
+      ? lista.map(([t, c, w]) => `<div class="slot"><time>${t}</time><h3>${c}</h3><span class="who">con ${w}</span></div>`).join('')
+      : '<div class="empty">Nessun corso: la sala pesi è aperta dalle 8 alle 20.</div>';
+  }
+  giorni.forEach(g => {
+    const b = document.createElement('button');
+    b.className = 'day'; b.dataset.g = g;
+    b.innerHTML = g + (g === oggi ? '<span class="dot"></span>' : '');
+    b.onclick = () => mostra(g);
+    daysEl.append(b);
+  });
+  mostra(oggi);
+
+  // Modulo prova gratuita (dimostrativo: non invia dati)
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const ok = document.getElementById('ok');
+    ok.textContent = `Grazie ${document.getElementById('nome').value.trim()}! In un sito vero, qui la palestra riceverebbe la tua richiesta e ti richiamerebbe.`;
+    ok.classList.add('show');
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pizzeria Da Mario — Pizza napoletana dal 1987</title>
+<meta name="description" content="Pizzeria Da Mario: pizza napoletana cotta nel forno a legna, impasto a lunga lievitazione. Menu, orari e prenotazioni.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#fbf6ee; --cream-2:#f3eadb; --ink:#2a1a12; --muted:#7a6656;
+    --red:#c8372d; --red-dark:#a12a22; --green:#2f6b3a; --gold:#e0a43a; --line:#e6d9c4;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--cream);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{font-family:"Playfair Display",serif;line-height:1.1}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+
+  .demo{background:var(--ink);color:#f3eadb;font-size:.82rem;text-align:center;padding:7px 16px}
+  .demo a{text-decoration:underline}
+
+  nav{position:sticky;top:0;z-index:10;background:rgba(251,246,238,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .logo{font-family:"Playfair Display";font-weight:800;font-size:1.4rem}
+  .logo span{color:var(--red)}
+  .links{display:flex;gap:26px;font-weight:500;color:var(--muted)}
+  .links a:hover{color:var(--red)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:700;font-size:.95rem;transition:transform .15s,background .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-red{background:var(--red);color:#fff}
+  .btn-red:hover{background:var(--red-dark)}
+  .btn-line{border:2px solid var(--ink)}
+  .btn-wa{background:#25d366;color:#fff}
+
+  /* hero */
+  .hero{position:relative;padding:90px 0 100px;overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  .kicker{color:var(--green);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.85rem}
+  .hero h1{font-size:clamp(2.6rem,6vw,4.4rem);margin:14px 0 18px}
+  .hero h1 em{color:var(--red)}
+  .hero p{color:var(--muted);font-size:1.12rem;max-width:480px;margin-bottom:30px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .pizza{aspect-ratio:1;max-width:420px;width:100%;margin:0 auto;border-radius:50%;
+    background:
+      radial-gradient(circle at 30% 35%,#f4f1ea 0 6%,transparent 6.5%),
+      radial-gradient(circle at 62% 30%,#f4f1ea 0 7%,transparent 7.5%),
+      radial-gradient(circle at 55% 62%,#f4f1ea 0 6.5%,transparent 7%),
+      radial-gradient(circle at 32% 66%,#f4f1ea 0 5.5%,transparent 6%),
+      radial-gradient(ellipse at 45% 48%,var(--green) 0 2.5%,transparent 3%),
+      radial-gradient(ellipse at 70% 50%,var(--green) 0 2.2%,transparent 2.7%),
+      radial-gradient(ellipse at 40% 25%,var(--green) 0 2%,transparent 2.5%),
+      radial-gradient(circle,#d2452f 0 70%,#e9b56b 71% 82%,#c98a45 83% 100%);
+    box-shadow:0 30px 60px -20px rgba(120,50,20,.45);animation:spin 60s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .stamp{position:absolute;right:8%;bottom:60px;background:var(--gold);color:var(--ink);width:110px;height:110px;border-radius:50%;display:grid;place-items:center;text-align:center;font-weight:700;font-size:.85rem;line-height:1.2;transform:rotate(-12deg);box-shadow:0 10px 30px -10px rgba(0,0,0,.3)}
+
+  section{padding:90px 0}
+  .head{text-align:center;margin-bottom:46px}
+  .head h2{font-size:clamp(2rem,4.5vw,3rem);margin:8px 0 10px}
+  .head p{color:var(--muted);max-width:540px;margin:0 auto}
+
+  /* punti forti */
+  .feats{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .feat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px}
+  .feat .ic{font-size:2rem;margin-bottom:10px}
+  .feat h3{font-size:1.3rem;margin-bottom:6px}
+  .feat p{color:var(--muted);font-size:.95rem}
+
+  /* menu */
+  #menu{background:var(--cream-2)}
+  .tabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:34px}
+  .tab{padding:10px 20px;border-radius:999px;border:2px solid var(--ink);background:transparent;font:inherit;font-weight:700;cursor:pointer}
+  .tab.on{background:var(--ink);color:var(--cream)}
+  .menu{display:none;grid-template-columns:1fr 1fr;gap:6px 50px;max-width:900px;margin:0 auto}
+  .menu.on{display:grid}
+  .dish{padding:16px 0;border-bottom:1px dashed #cdbb9f}
+  .dish .row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+  .dish h3{font-size:1.2rem}
+  .dish .pr{font-weight:700;color:var(--red);white-space:nowrap}
+  .dish p{color:var(--muted);font-size:.92rem}
+  .tagv{display:inline-block;font-size:.7rem;font-weight:700;color:var(--green);border:1px solid var(--green);border-radius:999px;padding:0 7px;margin-left:6px;vertical-align:middle;font-family:"DM Sans"}
+
+  /* recensioni */
+  .revs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .rev{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px}
+  .stars{color:var(--gold);letter-spacing:2px;margin-bottom:10px}
+  .rev p{font-style:italic;margin-bottom:12px}
+  .rev span{color:var(--muted);font-size:.9rem;font-weight:500}
+
+  /* info */
+  #info{background:var(--ink);color:var(--cream)}
+  #info .head p{color:#c9b8a4}
+  .info{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+  .box{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:30px}
+  .box h3{font-size:1.4rem;margin-bottom:14px;color:var(--gold)}
+  .hours{list-style:none}
+  .hours li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+  .hours li.today{color:var(--gold);font-weight:700}
+  .open{display:inline-block;margin-top:14px;font-weight:700;font-size:.9rem;padding:4px 12px;border-radius:999px}
+  .open.si{background:rgba(47,107,58,.35);color:#9be3a8}
+  .open.no{background:rgba(200,55,45,.3);color:#ffb3ad}
+  .map{margin-top:16px;height:170px;border-radius:12px;background:
+      linear-gradient(90deg,transparent 48%,rgba(255,255,255,.15) 48% 52%,transparent 52%),
+      linear-gradient(0deg,transparent 58%,rgba(255,255,255,.15) 58% 62%,transparent 62%),
+      linear-gradient(30deg,transparent 70%,rgba(255,255,255,.08) 70% 73%,transparent 73%),
+      #3a2a20;position:relative}
+  .map::after{content:"📍";position:absolute;left:50%;top:60%;transform:translate(-50%,-100%);font-size:2rem}
+  .box .cta{margin-top:20px}
+  .box .btn-line{border-color:var(--cream)}
+
+  footer{background:#1d120c;color:#a8957f;padding:26px 0;font-size:.88rem}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  .callbar{display:none}
+
+  @media (max-width:860px){
+    .links{display:none}
+    .hero{padding:60px 0 80px}
+    .hero .wrap,.info{grid-template-columns:1fr}
+    .feats,.revs{grid-template-columns:1fr}
+    .menu{grid-template-columns:1fr}
+    .stamp{width:90px;height:90px;font-size:.75rem;bottom:30px}
+    section{padding:64px 0}
+    body{padding-bottom:72px}
+    .callbar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 14px;background:var(--cream);border-top:1px solid var(--line)}
+    .callbar .btn{flex:1;justify-content:center}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo">Sito dimostrativo realizzato da <a href="../../index.html">Orbita Studio</a>. Attività e dati sono inventati.</div>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">Da <span>Mario</span></a>
+    <div class="links">
+      <a href="#menu">Menu</a>
+      <a href="#recensioni">Recensioni</a>
+      <a href="#info">Orari e dove siamo</a>
+    </div>
+    <a href="tel:+390000000000" class="btn btn-red">📞 Prenota</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="kicker">Pizzeria napoletana · dal 1987</span>
+      <h1>La pizza come <em>a Napoli</em>, sotto casa.</h1>
+      <p>Impasto a 48 ore di lievitazione, pomodoro San Marzano e forno a legna a 450°. Da gustare qui o da portare via.</p>
+      <div class="cta">
+        <a href="#menu" class="btn btn-red">Guarda il menu</a>
+        <a href="tel:+390000000000" class="btn btn-line">Prenota un tavolo</a>
+      </div>
+    </div>
+    <div class="pizza" role="img" aria-label="Pizza margherita"></div>
+  </div>
+  <div class="stamp">Forno<br>a legna<br>🔥</div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="feats">
+      <div class="feat"><div class="ic">🌾</div><h3>Impasto lento</h3><p>48 ore di lievitazione naturale per una pizza leggera e facile da digerire.</p></div>
+      <div class="feat"><div class="ic">🍅</div><h3>Ingredienti veri</h3><p>Pomodoro San Marzano DOP, fior di latte di Agerola e basilico fresco ogni giorno.</p></div>
+      <div class="feat"><div class="ic">🛵</div><h3>Anche da asporto</h3><p>Chiama, ordina e passa a ritirare. Pronta in 15 minuti, ancora calda.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Il nostro menu</span>
+      <h2>Scegli la tua pizza</h2>
+      <p>Tutte le pizze si possono fare anche con impasto integrale (+1€).</p>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab on" data-t="classiche">Classiche</button>
+      <button class="tab" data-t="speciali">Speciali</button>
+      <button class="tab" data-t="bevande">Bevande e dolci</button>
+    </div>
+
+    <div class="menu on" id="classiche">
+      <div class="dish"><div class="row"><h3>Margherita <span class="tagv">VEG</span></h3><span class="pr">6,50€</span></div><p>Pomodoro San Marzano, fior di latte, basilico, olio EVO</p></div>
+      <div class="dish"><div class="row"><h3>Marinara <span class="tagv">VEGAN</span></h3><span class="pr">5,50€</span></div><p>Pomodoro, aglio, origano, olio EVO</p></div>
+      <div class="dish"><div class="row"><h3>Diavola</h3><span class="pr">8,00€</span></div><p>Pomodoro, fior di latte, salame piccante</p></div>
+      <div class="dish"><div class="row"><h3>Capricciosa</h3><span class="pr">9,00€</span></div><p>Pomodoro, fior di latte, prosciutto cotto, funghi, carciofi, olive</p></div>
+      <div class="dish"><div class="row"><h3>Quattro formaggi <span class="tagv">VEG</span></h3><span class="pr">8,50€</span></div><p>Fior di latte, gorgonzola, fontina, parmigiano</p></div>
+      <div class="dish"><div class="row"><h3>Prosciutto e funghi</h3><span class="pr">8,50€</span></div><p>Pomodoro, fior di latte, prosciutto cotto, funghi champignon</p></div>
+    </div>
+
+    <div class="menu" id="speciali">
+      <div class="dish"><div class="row"><h3>Da Mario</h3><span class="pr">11,00€</span></div><p>Bufala, pomodorini del Piennolo, crudo di Parma, rucola, scaglie di grana</p></div>
+      <div class="dish"><div class="row"><h3>Salsiccia e friarielli</h3><span class="pr">10,00€</span></div><p>Fior di latte, salsiccia, friarielli, peperoncino</p></div>
+      <div class="dish"><div class="row"><h3>Mortadella e pistacchio</h3><span class="pr">11,50€</span></div><p>Fior di latte, mortadella, crema di pistacchio, burrata</p></div>
+      <div class="dish"><div class="row"><h3>Ortolana <span class="tagv">VEG</span></h3><span class="pr">9,50€</span></div><p>Fior di latte, zucchine, melanzane, peperoni grigliati</p></div>
+    </div>
+
+    <div class="menu" id="bevande">
+      <div class="dish"><div class="row"><h3>Acqua naturale o frizzante</h3><span class="pr">2,00€</span></div><p>Bottiglia da 75 cl</p></div>
+      <div class="dish"><div class="row"><h3>Bibite in lattina</h3><span class="pr">3,00€</span></div><p>Cola, aranciata, tè freddo</p></div>
+      <div class="dish"><div class="row"><h3>Birra artigianale</h3><span class="pr">5,50€</span></div><p>Bionda o rossa, 33 cl</p></div>
+      <div class="dish"><div class="row"><h3>Tiramisù della casa</h3><span class="pr">5,00€</span></div><p>Fatto da noi ogni mattina</p></div>
+      <div class="dish"><div class="row"><h3>Babà al rum</h3><span class="pr">4,50€</span></div><p>Con crema chantilly</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="recensioni">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Dicono di noi</span>
+      <h2>4,8 ★ su 300+ recensioni</h2>
+    </div>
+    <div class="revs">
+      <div class="rev"><div class="stars">★★★★★</div><p>"La migliore margherita della zona. Impasto leggerissimo, si sente che è fatto bene."</p><span>Recensione di esempio</span></div>
+      <div class="rev"><div class="stars">★★★★★</div><p>"Personale gentilissimo e pizza arrivata in 10 minuti. Ci torniamo ogni sabato!"</p><span>Recensione di esempio</span></div>
+      <div class="rev"><div class="stars">★★★★★</div><p>"Da provare assolutamente la Mortadella e pistacchio. Prezzi onesti."</p><span>Recensione di esempio</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="info">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker" style="color:var(--gold)">Vieni a trovarci</span>
+      <h2>Orari e dove siamo</h2>
+      <p>Ti aspettiamo per cena o per una pizza da portare a casa.</p>
+    </div>
+    <div class="info">
+      <div class="box">
+        <h3>Orari</h3>
+        <ul class="hours" id="hours">
+          <li data-d="1"><span>Lunedì</span><span>Chiuso</span></li>
+          <li data-d="2"><span>Martedì</span><span>18:30 – 23:00</span></li>
+          <li data-d="3"><span>Mercoledì</span><span>18:30 – 23:00</span></li>
+          <li data-d="4"><span>Giovedì</span><span>18:30 – 23:00</span></li>
+          <li data-d="5"><span>Venerdì</span><span>18:30 – 24:00</span></li>
+          <li data-d="6"><span>Sabato</span><span>12:00 – 14:30 · 18:30 – 24:00</span></li>
+          <li data-d="0"><span>Domenica</span><span>12:00 – 14:30 · 18:30 – 23:00</span></li>
+        </ul>
+        <span class="open" id="status"></span>
+      </div>
+      <div class="box">
+        <h3>Dove siamo</h3>
+        <p>Via Roma 12, Centro storico<br>Parcheggio gratuito a 50 metri</p>
+        <div class="map" role="img" aria-label="Mappa"></div>
+        <div class="cta">
+          <a href="tel:+390000000000" class="btn btn-red">📞 Chiama</a>
+          <a href="#" class="btn btn-wa">💬 WhatsApp</a>
+          <a href="#" class="btn btn-line">🧭 Indicazioni</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Pizzeria Da Mario · Attività di fantasia</span>
+    <span>Sito di <a href="../../index.html" style="color:#e0a43a">Orbita Studio</a></span>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a href="tel:+390000000000" class="btn btn-red">📞 Chiama</a>
+  <a href="#" class="btn btn-wa">💬 WhatsApp</a>
+</div>
+
+<script>
+  // Tab del menu
+  document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === b));
+    document.querySelectorAll('.menu').forEach(m => m.classList.toggle('on', m.id === b.dataset.t));
+  }));
+
+  // Evidenzia oggi e mostra "Aperto ora / Chiuso ora"
+  const orari = { // minuti dalla mezzanotte
+    0: [[720, 870], [1110, 1380]], 1: [], 2: [[1110, 1380]], 3: [[1110, 1380]],
+    4: [[1110, 1380]], 5: [[1110, 1440]], 6: [[720, 870], [1110, 1440]]
+  };
+  const now = new Date(), d = now.getDay(), m = now.getHours() * 60 + now.getMinutes();
+  document.querySelector(`#hours li[data-d="${d}"]`)?.classList.add('today');
+  const aperto = orari[d].some(([a, b]) => m >= a && m < b);
+  const s = document.getElementById('status');
+  s.textContent = aperto ? '● Aperto ora' : '● Chiuso ora';
+  s.className = 'open ' + (aperto ? 'si' : 'no');
+</script>
+</body>
+</html>
